@@ -1,0 +1,248 @@
+.container {
+  background: #f5f5f5;
+  padding: 2rem 2rem 0 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  height: 90%;
+  overflow-y: auto;
+}
+
+.title {
+  background: #1e7fb5;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: -2rem -2rem 2rem -2rem;
+  border-radius: 8px 8px 0 0;
+}
+
+.section {
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #1e7fb5;
+  background: #ffffff;
+  color: #1e7fb5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn.active {
+  background: #1e7fb5;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(30, 127, 181, 0.2);
+  background: #e8f4f9;
+}
+
+.warningBox {
+  background: #e8f4f9;
+  border-left: 4px solid #1e7fb5;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+
+.warningTitle {
+  font-weight: bold;
+  color: #1e7fb5;
+  margin-bottom: 0.5rem;
+}
+
+.warningBox p {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.dimensionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.dimension {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.dimension label {
+  display: block;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.inputs input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 70px;
+  text-align: center;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #333;
+}
+
+.inputs input:focus {
+  outline: none;
+  border-color: #1e7fb5;
+  background: #ffffff;
+  color: #000;
+}
+
+.inputs span {
+  color: #888;
+  font-weight: bold;
+}
+
+.unit {
+  background: #1e7fb5;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.dimension > .label {
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 1rem;
+}
+
+.minmax {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 0.5rem;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  margin-bottom: 0;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.setting select {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.setting select:focus {
+  outline: none;
+  border-color: #1e7fb5;
+  background: #ffffff;
+  color: #000;
+}
+
+.endTypeButtons,
+.windButtons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.endTypeBtn,
+.windBtn {
+  padding: 0.5rem 1rem;
+  border: 2px solid #1e7fb5;
+  background: #ffffff;
+  color: #1e7fb5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+
+.endTypeBtn.active,
+.windBtn.active {
+  background: #1e7fb5;
+  color: white;
+}
+
+.endTypeBtn:hover,
+.windBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(30, 127, 181, 0.2);
+  background: #e8f4f9;
+}
+
+@media (max-width: 768px) {
+  .dimensionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .inputs input {
+    width: 60px;
+  }
+}
