@@ -34,9 +34,7 @@ export default function Home() {
 
   return (
     <main style={{ padding: "2rem" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "2rem", color: "white" }}>created by : InfoTechBrains Cloudtech Private Limited <br />
-        <a href="https://infotechbrains.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#0070f3", textDecoration: "none" }}>www.infotechbrains.com</a>
-      </h1>
+     
       
       <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "2rem", minHeight: "100vh" }}>
         {/* Left side - 1/3 */}
@@ -55,6 +53,10 @@ export default function Home() {
           <SpringConfig onChange={setConfig} />
         </div>
       </div>
+       <h1 style={{ textAlign: "center", marginBottom: "2rem", color: "white" }}>created by : InfoTechBrains Cloudtech Private Limited <br />
+        <a href="https://infotechbrains.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#0070f3", textDecoration: "none" }}>www.infotechbrains.com</a>
+      </h1>
     </main>
   );
 }
+
