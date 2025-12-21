@@ -20,7 +20,59 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #0a0e27;
+  color: #e0e0e0;
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Responsive grid utilities */
+@media (max-width: 1024px) {
+  main section:has(> div:nth-child(2)[style*="grid"]) > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 0.5rem;
+  }
+
+  main section {
+    padding: 1rem !important;
+  }
+
+  main footer {
+    padding: 2rem 1rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  main section {
+    padding: 1.5rem 1rem !important;
+    margin: 0;
+  }
+
+  main footer {
+    padding: 1.5rem 1rem !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 90% !important;
+  }
 }

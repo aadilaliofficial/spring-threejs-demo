@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import jsPDF from "jspdf";
+import styles from "./CADExport.module.css";
 
 interface SpringConfiguration {
   springType: "compression" | "extension" | "torsion";
@@ -23,14 +24,17 @@ interface CADExportProps {
 export default function CADExport({ config, format = "step" }: CADExportProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   const exportCAD = async (exportFormat: string) => {
     setIsLoading(true);
     setError(null);
+    setSuccess(null);
 
     try {
       if (exportFormat === "pdf") {
         generatePDF();
+        setSuccess(`PDF exported successfully!`);
       } else {
         const response = await fetch(`/api/cad/${exportFormat}`, {
           method: "POST",
@@ -53,12 +57,14 @@ export default function CADExport({ config, format = "step" }: CADExportProps) {
         link.click();
         document.body.removeChild(link);
         window.URL.revokeObjectURL(url);
+        setSuccess(`${exportFormat.toUpperCase()} exported successfully!`);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Export failed");
       console.error("Export error:", err);
     } finally {
       setIsLoading(false);
+      setTimeout(() => setSuccess(null), 3000);
     }
   };
 
@@ -98,77 +104,107 @@ export default function CADExport({ config, format = "step" }: CADExportProps) {
     }
   };
 
-  const buttonStyle = {
-    padding: "0.5rem 1rem",
-    backgroundColor: "#0070f3",
-    color: "white",
-    border: "none",
-    borderRadius: "4px",
-    cursor: "pointer" as const,
-    fontSize: "0.875rem",
-    fontWeight: 500 as const,
-    minWidth: "120px",
-  };
-
-  const disabledStyle = {
-    ...buttonStyle,
-    opacity: 0.6,
-    cursor: "not-allowed" as const,
-  };
-
   return (
-    <div style={{ 
-      display: "flex", 
-      gap: "0.75rem", 
-      flexWrap: "wrap",
-      marginTop: "-1rem",
-      padding: "1rem",
-      backgroundColor: "#f5f5f5",
-      borderRadius: "6px",
-    }}>
-      <div style={{ width: "100%", marginBottom: "0.5rem" }}>
-        <p style={{ margin: "0 0 0.75rem 0", fontSize: "0.875rem", fontWeight: 600, color: "#555" }}>
-          Export Options
-        </p>
+    <div className={styles.container}>
+      <h3 className={styles.title}>Export Options</h3>
+      <p className={styles.description}>
+        Download your spring design in multiple formats for 3D modeling or documentation.
+      </p>
+
+      {/* Export Buttons */}
+      <div className={styles.buttonGrid}>
+        <button
+          onClick={() => exportCAD("step")}
+          disabled={isLoading}
+          className={styles.exportBtn}
+          title="Export as STEP file"
+        >
+          <span className={styles.exportIcon}>📥</span>
+          <span>{isLoading ? "Exporting..." : "STEP"}</span>
+        </button>
+
+        <button
+          onClick={() => exportCAD("stl")}
+          disabled={isLoading}
+          className={styles.exportBtn}
+          title="Export as STL file"
+        >
+          <span className={styles.exportIcon}>📥</span>
+          <span>{isLoading ? "Exporting..." : "STL"}</span>
+        </button>
+
+        <button
+          onClick={() => exportCAD("pdf")}
+          disabled={isLoading}
+          className={styles.exportBtn}
+          title="Export as PDF specification"
+        >
+          <span className={styles.exportIcon}>📄</span>
+          <span>{isLoading ? "Exporting..." : "PDF"}</span>
+        </button>
       </div>
 
-      <button
-        onClick={() => exportCAD("step")}
-        disabled={isLoading}
-        style={isLoading ? disabledStyle : buttonStyle}
-      >
-        {isLoading ? "Exporting..." : "📥 STEP"}
-      </button>
-      
-      <button
-        onClick={() => exportCAD("stl")}
-        disabled={isLoading}
-        style={isLoading ? disabledStyle : buttonStyle}
-      >
-        {isLoading ? "Exporting..." : "📥 STL"}
-      </button>
-
-      <button
-        onClick={() => exportCAD("pdf")}
-        disabled={isLoading}
-        style={isLoading ? disabledStyle : buttonStyle}
-      >
-        {isLoading ? "Exporting..." : "📥 PDF"}
-      </button>
-
+      {/* Status Messages */}
       {error && (
-        <div style={{
-          width: "100%",
-          padding: "0.75rem",
-          backgroundColor: "#ffebee",
-          color: "#c62828",
-          borderRadius: "4px",
-          fontSize: "0.875rem",
-          marginTop: "0.5rem",
-        }}>
-          ⚠️ {error}
+        <div className={styles.errorBox}>
+          <span className={styles.errorIcon}>⚠️</span>
+          <span>{error}</span>
         </div>
       )}
+
+      {success && (
+        <div className={styles.successBox}>
+          <span className={styles.successIcon}>✓</span>
+          <span>{success}</span>
+        </div>
+      )}
+
+      {/* Specification Preview */}
+      <div className={styles.previewSection}>
+        <h4 className={styles.previewTitle}>Spring Specification</h4>
+        <table className={styles.previewTable}>
+          <tbody>
+            <tr>
+              <td>Spring Type</td>
+              <td>{config.springType.toUpperCase()}</td>
+            </tr>
+            <tr>
+              <td>Wire Diameter</td>
+              <td>
+                {config.wireDiameter.value} {config.unit === "english" ? "in" : "mm"}
+              </td>
+            </tr>
+            <tr>
+              <td>Outer Diameter</td>
+              <td>
+                {config.outerDiameter.value} {config.unit === "english" ? "in" : "mm"}
+              </td>
+            </tr>
+            <tr>
+              <td>Free Length</td>
+              <td>
+                {config.freeLength.value} {config.unit === "english" ? "in" : "mm"}
+              </td>
+            </tr>
+            <tr>
+              <td>Total Coils</td>
+              <td>{config.totalCoils.value}</td>
+            </tr>
+            <tr>
+              <td>Material</td>
+              <td>{config.materialType.split(" - ")[0]}</td>
+            </tr>
+            <tr>
+              <td>End Type</td>
+              <td>{config.endType}</td>
+            </tr>
+            <tr>
+              <td>Wind Direction</td>
+              <td>{config.windDirection === "RH" ? "Right Hand" : "Left Hand"}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
